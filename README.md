@@ -317,3 +317,14 @@ discovery highlights (`DiscoveryOverlayRenderer`, which runs whenever something 
 that depth afterwards, so its volumetric clouds and fog drew over the terrain, indoors too (seen in game 2026-10-05).
 `FieldGuideShaderDepthMixin` skips both clears while an Iris shader pack is on (`IrisApi.isShaderPackInUse`); the
 overlays then sit behind walls instead of showing through them. Recheck both call sites when Field Guide updates.
+
+### 1.0.35 (2026-12-17): Kaleidoscope Cookery skewer goal on modded endermen
+
+Kaleidoscope Cookery 1.7 gives every `EnderMan` (and bees, foxes, chickens) a tempt goal for its candied skewers, but
+adds `minecraft:tempt_range` only to vanilla's `EnderMan` attributes. Modded subclasses that build their own (Eternal
+Nether's Warped Enderman, our Enderman Overhaul port before 2.0.5) threw `Can't find attribute minecraft:tempt_range`
+every AI tick, and Neruina suspended them. An optional mixin (`gameoverse_content_fixes.kaleidoscope.mixins.json`)
+cancels Kaleidoscope's `addSkewerGoal` for any mob without the attribute. Recheck the target when Kaleidoscope updates.
+Also updated the build's compile-only jar paths to the 2026-12-17 versions (Spider Overhaul 0.1.1, Field Guide 1.27.5,
+Bits and Balance 2.6.0, AfkPlus 1.7.18); everything compiled unchanged.
+
